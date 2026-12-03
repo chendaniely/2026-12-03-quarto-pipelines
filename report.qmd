@@ -1,0 +1,84 @@
+---
+title: "Predicting penguin body mass from flipper length"
+author: "DSCI 522"
+format:
+  html:
+    toc: true
+  typst:
+    toc: true
+    citeproc: true
+number-sections: true
+bibliography: references.bib
+execute:
+  echo: false
+---
+
+# Introduction {#sec-intro}
+
+We ask whether a penguin's flipper length predicts its body mass,
+using the Palmer penguins data [@gorman2014; @horst2020].
+
+# Data {#sec-data}
+
+```{python}
+# load the data
+from palmerpenguins import load_penguins
+
+penguins = load_penguins()
+```
+
+```{python}
+# clean the data
+penguins = penguins.dropna()
+```
+
+```{python}
+#| label: tbl-species
+#| tbl-cap: "Number of penguins of each species, after dropping rows with missing values."
+penguins["species"].value_counts().to_frame()
+```
+
+After dropping rows with missing values using pandas [@mckinney2010],
+`{python} len(penguins)` penguins remain (@tbl-species).
+
+# Methods {#sec-methods}
+
+```{python}
+# fit the model
+from sklearn.linear_model import LinearRegression
+
+X = penguins[["flipper_length_mm"]]
+y = penguins["body_mass_g"]
+model = LinearRegression().fit(X, y)
+r2 = model.score(X, y)
+```
+
+We fit a linear regression of body mass on flipper length
+to the data in @sec-data with scikit-learn [@pedregosa2011].
+
+# Results {#sec-results}
+
+```{python}
+#| label: fig-fit
+#| fig-cap: "Body mass against flipper length, with the fitted regression line."
+# plot the fit
+import matplotlib.pyplot as plt
+
+plt.scatter(penguins["flipper_length_mm"], y, alpha=0.5)
+plt.plot(penguins["flipper_length_mm"], model.predict(X), color="black")
+plt.xlabel("Flipper length (mm)")
+plt.ylabel("Body mass (g)")
+plt.show()
+```
+
+The fitted line in @fig-fit has an $R^2$ of `{python} round(r2, 2)`.
+
+# Discussion {#sec-discussion}
+
+Flipper length alone predicts body mass well (@sec-results),
+but the species in @tbl-species may differ, so a next model could add species.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
