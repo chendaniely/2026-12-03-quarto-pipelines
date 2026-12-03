@@ -13,24 +13,19 @@ execute:
   echo: false
 ---
 
+```{python}
+#| include: false
+
+import pandas as pd
+penguins = pd.read_csv("clean.csv")
+```
+
 # Introduction {#sec-intro}
 
-We ask whether a penguin's flipper length predicts its body mass,
-using the Palmer penguins data [@gorman2014; @horst2020].
+{{< include intro.qmd >}}
 
 # Data {#sec-data}
 
-```{python}
-# load the data
-from palmerpenguins import load_penguins
-
-penguins = load_penguins()
-```
-
-```{python}
-# clean the data
-penguins = penguins.dropna()
-```
 
 ```{python}
 #| label: tbl-species
